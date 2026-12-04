@@ -53,7 +53,7 @@ world.scene.add_default_ground_plane()
 add_reference_to_stage(usd_path=usd_path, prim_path="/World/robot")
 robot = world.scene.add(SingleArticulation(prim_path="/World/robot", name="robot"))
 target = world.scene.add(
-    VisualCuboid(prim_path="/World/target", name="target", size=0.05, color=np.array([1.0, 0.0, 0.0]))
+    VisualCuboid(prim_path="/World/target", name="target", size=0.08, color=np.array([1.0, 0.0, 0.0]))
 )
 world.reset()
 
@@ -80,8 +80,17 @@ for _ in range(5):
     world.step(render=not args.headless)
 ee_pos, ee_rot = ik.compute_end_effector_pose()
 ee_quat = rot_matrix_to_quat(ee_rot)
-target.set_world_pose(ee_pos, ee_quat)
 center = ee_pos.copy()
+if not args.headless and not args.circle:
+    # 손목 안에 묻히지 않도록 큐브를 앞쪽·위로 10cm 띄워서 시작 → 로봇이 그쪽으로 이동
+    ee_pos = ee_pos + np.array([0.10, 0.0, 0.10])
+target.set_world_pose(ee_pos, ee_quat)
+if not args.headless:
+    # 시작하자마자 목표 큐브가 선택되도록 → 바로 화살표(기즈모)로 끌 수 있음
+    import omni.usd
+
+    omni.usd.get_context().get_selection().set_selected_prim_paths(["/World/target"], True)
+    print("[ur5_ik] 빨간 큐브(/World/target)가 선택됨: 화살표를 끌면 로봇이 따라옵니다. (W키 = 이동 도구)", flush=True)
 print(f"[ur5_ik] start ee pos = {np.round(ee_pos, 3)}", flush=True)
 
 # ---------- 4. 루프 ----------

@@ -25,7 +25,7 @@ cd ~/nvidia/isaac
 
 ## 로드맵
 - [x] Isaac Sim 설치·물리 확인
-- [ ] UR5 IK 추종 (`01_ur5_ik.py`)
+- [x] UR5 IK 추종 (`01_ur5_ik.py`) — 원 궤적 평균 오차 0.5 mm, 최대 1.0 mm, IK 실패 0/600
 - [ ] 키보드 원격조작 + 그리퍼
 - [ ] 카메라(RealSense D455 / Femto Bolt) 배치
 - [ ] VR: x86 PC(SteamVR) → 네트워크 → GX10 목표 자세
